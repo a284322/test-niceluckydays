@@ -13,7 +13,7 @@ SITE = "심리테스트 상자"
 HOST = "https://test.niceluckydays.com"
 PUB = "ca-pub-7905972440351261"
 GA_ID = os.environ.get("GA_ID", "G-B6R2PBMDW1")
-CSS_VER = "20261204b"
+CSS_VER = "20261204c"
 UPDATED = "2026년 12월 4일"
 OUT = os.path.dirname(os.path.abspath(__file__))
 FAMILY_CSS = os.path.join(OUT, "..", "_meta", "family-bar-2026-12-04", "family-bar-v4.css")
@@ -471,10 +471,6 @@ def home_body():
   </ul>
 </section>
 
-<div class="container">
-%s
-</div>
-
 <section class="section container">
   <div class="section-head">
     <h2>어떤 테스트부터 할까요</h2>
@@ -484,6 +480,10 @@ def home_body():
       %s
   </div>
 </section>
+
+<div class="container">
+%s
+</div>
 
 <section class="section container">
   <div class="section-head">
@@ -508,7 +508,7 @@ def home_body():
 <div class="container">
 %s
 </div>
-</main>""" % (ad("6595337008"), cards,
+</main>""" % (cards, ad("6595337008"),
               "\n    ".join("<details%s><summary>%s</summary><p>%s</p></details>"
                            % (" open" if i == 0 else "", esc(q), esc(a)) for i, (q, a) in enumerate(HOME_FAQ)),
               UPDATED, ad("2808135239", "rectangle", 250))
