@@ -13,7 +13,7 @@ SITE = "심리테스트 상자"
 HOST = "https://test.niceluckydays.com"
 PUB = "ca-pub-7905972440351261"
 GA_ID = os.environ.get("GA_ID", "G-B6R2PBMDW1")
-CSS_VER = "20261204a"
+CSS_VER = "20261204b"
 UPDATED = "2026년 12월 4일"
 OUT = os.path.dirname(os.path.abspath(__file__))
 FAMILY_CSS = os.path.join(OUT, "..", "_meta", "family-bar-2026-12-04", "family-bar-v4.css")
@@ -27,8 +27,10 @@ FAMILY = [
     ("🧪", "테스트", HOST + "/", "test"),
 ]
 
+NAV_SHORT = {"money": "돈", "love": "연애", "burnout": "멘탈",
+             "animal": "동물", "travel": "여행", "luck2027": "행운"}
 NAV = [("index.html", "홈", "home")] + [
-    (t["file"], t["nav"], t["slug"]) for t in TESTS
+    (t["file"], NAV_SHORT.get(t["slug"], t["nav"]), t["slug"]) for t in TESTS
 ]
 
 

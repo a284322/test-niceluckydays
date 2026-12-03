@@ -9,6 +9,12 @@
   try { TEST = JSON.parse(el.textContent); } catch (e) { return; }
 
   var $ = function (id) { return document.getElementById(id); };
+
+  function stickyOffset() {
+    var bar = document.querySelector(".family-bar");
+    var hd = document.querySelector(".site-header");
+    return (bar ? bar.offsetHeight : 0) + (hd ? hd.offsetHeight : 0) + 14;
+  }
   var startView = $("quizStart"), stepView = $("quizStep"), resultView = $("quizResult");
   var qBody = $("qBody"), qOpts = $("qOpts"), qText = $("qText"), qNum = $("qNum");
   var qPct = $("qPct"), qBar = $("qBar"), prevBtn = $("qPrev");
@@ -88,7 +94,7 @@
       current += 1;
       renderQ();
       var card = document.getElementById("quiz");
-      var top = card.getBoundingClientRect().top + window.pageYOffset - 80;
+      var top = card.getBoundingClientRect().top + window.pageYOffset - stickyOffset();
       if (window.pageYOffset > top + 20) window.scrollTo({ top: top, behavior: "smooth" });
     } else {
       qBar.style.width = "100%";
@@ -140,8 +146,8 @@
 
     if (fromQuiz) track("test_complete", { test: TEST.slug, result_type: type });
 
-    var top = resultView.getBoundingClientRect().top + window.pageYOffset - 80;
-    window.scrollTo({ top: top, behavior: "smooth" });
+    var top = resultView.getBoundingClientRect().top + window.pageYOffset - stickyOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
 
   function start() {
@@ -152,8 +158,8 @@
     show("step");
     renderQ();
     track("test_start", { test: TEST.slug });
-    var top = document.getElementById("quiz").getBoundingClientRect().top + window.pageYOffset - 80;
-    window.scrollTo({ top: top, behavior: "smooth" });
+    var top = document.getElementById("quiz").getBoundingClientRect().top + window.pageYOffset - stickyOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
 
   /* ---------------- 결과 카드 PNG ---------------- */
