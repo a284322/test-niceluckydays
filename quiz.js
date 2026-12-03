@@ -146,7 +146,8 @@
 
     if (fromQuiz) track("test_complete", { test: TEST.slug, result_type: type });
 
-    var top = resultView.getBoundingClientRect().top + window.pageYOffset - stickyOffset();
+    var cardEl = document.getElementById("quiz");
+    var top = cardEl.getBoundingClientRect().top + window.pageYOffset - stickyOffset();
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
 
