@@ -13,10 +13,11 @@ SITE = "심리테스트 상자"
 HOST = "https://test.niceluckydays.com"
 PUB = "ca-pub-7905972440351261"
 GA_ID = os.environ.get("GA_ID", "G-B6R2PBMDW1")
-CSS_VER = "20261204e"
+CSS_VER = "20261204f"
 UPDATED = "2026년 12월 4일"
 OUT = os.path.dirname(os.path.abspath(__file__))
 FAMILY_CSS = os.path.join(OUT, "..", "_meta", "family-bar-2026-12-04", "family-bar-v4.css")
+COUPANG_CSS = os.path.join(OUT, "..", "_meta", "coupang-banner-2026-12-04", "coupang-banner.css")
 
 FAMILY = [
     ("🧮", "계산기", "https://tools.niceluckydays.com/", "tools"),
@@ -71,6 +72,20 @@ def site_header(active):
   </div>
 </header>""" % (family_bar("test"), SITE, SITE, "".join(nav))
 
+
+COUPANG_BANNER = '''<section class="coupang-banner" aria-label="쿠팡 골드박스 특가 안내">
+  <div class="container">
+    <a class="coupang-banner-inner" href="https://link.coupang.com/a/jcfRvK0oFg" target="_blank" rel="sponsored noopener noreferrer">
+      <div class="cb-copy">
+        <span class="cb-eyebrow">🛍️ 쿠팡 골드박스</span>
+        <span class="cb-title">오늘의 특가, 여기서 바로 보세요</span>
+        <span class="cb-desc">매일 바뀌는 골드박스 특가 상품을 쿠팡에서 바로 확인할 수 있어요.</span>
+      </div>
+      <span class="cb-btn">특가 보러 가기 →</span>
+    </a>
+    <p class="cb-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</section>'''
 
 FOOTER = """<footer class="site-footer">
   <div class="container footer-inner">
@@ -167,6 +182,7 @@ def page(title, desc, path, keywords, ld, body, active):
     html = head(title, desc, path, keywords, ld)
     html += site_header(active) + "\n\n"
     html += body
+    html += "\n\n" + COUPANG_BANNER
     html += "\n\n" + FOOTER
     html += '\n<script src="quiz.js?v=%s"></script>\n</body>\n</html>\n' % CSS_VER
     return html
@@ -589,8 +605,9 @@ def write(name, html):
 # styles.css = site.css + 패밀리 바 CSS
 base_css = open(os.path.join(OUT, "site.css"), encoding="utf-8").read().rstrip()
 bar_css = open(FAMILY_CSS, encoding="utf-8").read().rstrip()
+banner_css = open(COUPANG_CSS, encoding="utf-8").read().rstrip()
 with open(os.path.join(OUT, "styles.css"), "w", encoding="utf-8") as f:
-    f.write(base_css + "\n\n" + bar_css + "\n")
+    f.write(base_css + "\n\n" + bar_css + "\n\n" + banner_css + "\n")
 print("wrote styles.css")
 
 # 홈
