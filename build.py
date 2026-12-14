@@ -16,8 +16,7 @@ GA_ID = os.environ.get("GA_ID", "G-B6R2PBMDW1")
 CSS_VER = "20261207a"
 UPDATED = "2026년 12월 4일"
 OUT = os.path.dirname(os.path.abspath(__file__))
-FAMILY_CSS = os.path.join(OUT, "..", "_meta", "family-bar-2026-12-04", "family-bar-v4.css")
-COUPANG_CSS = os.path.join(OUT, "..", "_meta", "coupang-banner-2026-12-04", "coupang-banner.css")
+FAMILY_CSS = os.path.join(OUT, "family-bar.css")
 
 FAMILY = [
     ("🧮", "계산기", "https://tools.niceluckydays.com/", "tools"),
@@ -72,55 +71,6 @@ def site_header(active):
   </div>
 </header>""" % (family_bar("test"), SITE, SITE, "".join(nav))
 
-
-COUPANG_BANNER = '''<section class="coupang-banner" aria-label="쿠팡 파트너스 추천 특가 상품">
-  <div class="container">
-    <div class="cp-head">
-      <div>
-        <div class="cp-brand">
-          <span class="cp-ad">AD</span>
-          <img class="cp-logo" src="https://image7.coupangcdn.com/image/coupang/common/logo_coupang_w350.png" alt="coupang" width="86" height="18" loading="lazy">
-          <span class="cp-title">오늘 많이 사는 쿠팡 특가</span>
-        </div>
-        <p class="cp-sub">가격·재고는 쿠팡에서 확인할 수 있어요</p>
-      </div>
-      <a class="cp-more" href="https://link.coupang.com/a/jcfRvK0oFg" target="_blank" rel="sponsored noopener noreferrer">골드박스 더 보기 →</a>
-    </div>
-    <ul class="cp-grid">
-      <li class="cp-item">
-        <a class="cp-card" href="https://link.coupang.com/a/jg6G4gheCa" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="cp-thumb"><img src="https://thumbnail8.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/06/03/11/7/da6f5ca4-2d72-49de-b890-200d633da0f7.jpg" alt="에이지투웨니스 시그니처 에센스 팩트 인텐스 커버 세트, 21N, 1개" width="200" height="200" loading="lazy"></span>
-          <span class="cp-info">
-            <span class="cp-name">에이지투웨니스 시그니처 에센스 팩트 인텐스 커버</span>
-            <span class="cp-prices"><span class="cp-off">45%</span><span class="cp-price">20,900원</span></span>
-            <img class="cp-rocket" src="https://image5.coupangcdn.com/image/rds/delivery_badge_ext/badge_1998ab96bf7.png" alt="로켓배송" height="13" loading="lazy">
-          </span>
-        </a>
-      </li>
-      <li class="cp-item">
-        <a class="cp-card" href="https://link.coupang.com/a/jg6IlmoWSO" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="cp-thumb"><img src="https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/43977781-93dc-41b3-ba16-050ecbec39eb14082933304488015757.png" alt="KitKat F1 초콜릿 3p, 36g, 3개" width="200" height="200" loading="lazy"></span>
-          <span class="cp-info">
-            <span class="cp-name">KitKat F1 초콜릿 3p, 36g, 3개</span>
-            <span class="cp-prices"><span class="cp-off">28%</span><span class="cp-price">8,850원</span></span>
-            <img class="cp-rocket" src="https://image5.coupangcdn.com/image/rds/delivery_badge_ext/badge_1998ab96bf7.png" alt="로켓배송" height="13" loading="lazy">
-          </span>
-        </a>
-      </li>
-      <li class="cp-item">
-        <a class="cp-card" href="https://link.coupang.com/a/jg6JKFbQe4" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="cp-thumb"><img src="https://thumbnail8.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/493960544712195-0665ed4a-462c-4f37-a23d-1f7d8a8da4e1.jpg" alt="크리넥스 안심 3겹 뽑아쓰는 천연펄프 키친타월, 140매, 4개" width="200" height="200" loading="lazy"></span>
-          <span class="cp-info">
-            <span class="cp-name">크리넥스 안심 3겹 뽑아쓰는 키친타월 140매 4개</span>
-            <span class="cp-prices"><span class="cp-off">57%</span><span class="cp-price">6,280원</span></span>
-            <img class="cp-rocket" src="https://image5.coupangcdn.com/image/rds/delivery_badge_ext/badge_1998ab96bf7.png" alt="로켓배송" height="13" loading="lazy">
-          </span>
-        </a>
-      </li>
-    </ul>
-    <p class="cb-disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </div>
-</section>'''
 
 FOOTER = """<footer class="site-footer">
   <div class="container footer-inner">
@@ -217,7 +167,6 @@ def page(title, desc, path, keywords, ld, body, active):
     html = head(title, desc, path, keywords, ld)
     html += site_header(active) + "\n\n"
     html += body
-    html += "\n\n" + COUPANG_BANNER
     html += "\n\n" + FOOTER
     html += '\n<script src="quiz.js?v=%s"></script>\n</body>\n</html>\n' % CSS_VER
     return html
@@ -633,6 +582,9 @@ PRIVACY_BODY = """<main id="main">
 # ------------------------------------------------------------------ 쓰기
 def write(name, html):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        if name == 'travel.html':
+            html = html.replace('</head>', '  <link rel="stylesheet" href="reading-guide.css?v=20261214">\n</head>')
+            html = html.replace('</body>', '<script src="reading-guide.js?v=20261214"></script>\n</body>')
         f.write(html)
     print("wrote", name, len(html))
 
@@ -640,9 +592,8 @@ def write(name, html):
 # styles.css = site.css + 패밀리 바 CSS
 base_css = open(os.path.join(OUT, "site.css"), encoding="utf-8").read().rstrip()
 bar_css = open(FAMILY_CSS, encoding="utf-8").read().rstrip()
-banner_css = open(COUPANG_CSS, encoding="utf-8").read().rstrip()
 with open(os.path.join(OUT, "styles.css"), "w", encoding="utf-8") as f:
-    f.write(base_css + "\n\n" + bar_css + "\n\n" + banner_css + "\n")
+    f.write(base_css + "\n\n" + bar_css + "\n")
 print("wrote styles.css")
 
 # 홈

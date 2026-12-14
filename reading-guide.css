@@ -1,0 +1,46 @@
+#nld-reading[hidden] { display: none !important; }
+#nld-reading {
+  box-sizing: border-box; max-width: 100%; min-width: 0;
+  margin: 22px 0 12px; padding-top: 16px; border-top: 1px solid var(--line, #dfdfdf);
+  text-align: left; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+}
+#nld-reading a {
+  display: grid; gap: 5px; border-radius: 12px; padding: 14px 16px;
+  color: #262e35; background: #f5f7f9; text-decoration: none;
+  font-size: 15px; line-height: 1.55; letter-spacing: -.02em;
+}
+#nld-reading a:hover, #nld-reading a:focus-visible { background: #edf3f6; }
+#nld-reading a:focus-visible { outline: 3px solid #176558; outline-offset: 3px; }
+#nld-reading small { font-size: 13px; color: #4a5864; font-weight: 600; }
+#nld-reading strong { font-size: 17px; line-height: 1.45; color: #182832; }
+#nld-reading a span { color: #45505a; }
+#nld-reading em {
+  font-size: 14px; font-weight: 700; font-style: normal; color: #126354; margin-top: 3px;
+}
+@media print { #nld-reading { display: none; } }
+#nld-reading { container-type: inline-size; }
+#nld-reading .nld-disclosure {
+  --u: .625px;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  box-sizing: border-box; background: white; padding: 7px 0; margin: 0 auto 12px;
+  border-left: 4px solid #ddd; line-height: 0; font-size: 0;
+}
+#nld-reading .nld-disclosure span {
+  display: block; flex: none; height: calc(var(--u) * 51); margin: 0; padding: 0;
+  background: url("reading-disclosure.png") no-repeat;
+  background-size: calc(var(--u) * 1748) calc(var(--u) * 72);
+  background-position: calc(var(--u) * var(--offset)) calc(var(--u) * -10);
+  width: calc(var(--u) * var(--w));
+}
+#nld-reading .nld-disclosure span:first-child { --offset: -202; --w: 306; }
+#nld-reading .nld-disclosure span:nth-child(2) { --offset: -508; --w: 305; }
+#nld-reading .nld-disclosure span:last-child { --offset: -813; --w: 380; }
+@container (max-width: 244px) {
+  #nld-reading .nld-disclosure { --u: .55px; }
+}
+@container (max-width: 216px) {
+  #nld-reading .nld-disclosure, #nld-reading .nld-disclosure + a { display: none; }
+}
+@media (forced-colors: active) {
+  #nld-reading .nld-disclosure { forced-color-adjust: none; }
+}
