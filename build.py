@@ -590,7 +590,7 @@ def write(name, html):
         if partner_before:
             if html.count(partner_before) != 1:
                 raise ValueError("광고 위치 확인 필요 " + name)
-            html = html.replace('</head>', '<link rel="stylesheet" href="partner-feature.css?v=261214">\n' + '</head>')
+            html = html.replace('</head>', '<link rel="stylesheet" href="partner-feature.css?v=261214b">\n' + '</head>')
             html = html.replace(partner_before, '<aside id="nld-partner" aria-label="쿠팡 파트너스 광고" hidden></aside>\n<script defer src="partner-feature.js?v=261214"></script>\n' + partner_before)
         f.write(html)
     print("wrote", name, len(html))
