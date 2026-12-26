@@ -645,6 +645,32 @@ for t in TESTS:
     html = page(t["title"], t["desc"], "/" + t["file"], t["keywords"], ld, test_body(t, faqs), t["slug"])
     html = html.replace('<div class="test-grid" id="otherTests"></div>',
                         '<div class="test-grid" id="otherTests">\n      ' + other_tests_html(t["slug"]) + "\n  </div>")
+    if t["slug"] == "travel":
+        marker = '<section class="section container">\n  <div class="section-head">\n    <h2>결과를 이렇게 쓰면 좋아요</h2>'
+        if html.count(marker) != 1:
+            raise ValueError("여행 일정 위치 확인 필요")
+        weekend = """<section class="section container" aria-labelledby="weekendTitle">
+  <div class="section-head">
+    <h2 id="weekendTitle">같은 바닷마을에서 보내는 두 가지 주말</h2>
+    <p>토요일 오후에 도착해 일요일 점심에 떠나는 1박 2일입니다. 숙소는 해변과 시장 사이에 있다고 가정해 보세요.</p>
+  </div>
+  <div class="type-list">
+    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🏝️</span><div>
+      <strong>아무것도 안 하는 휴양형</strong>
+      <p style="margin:6px 0;font-size:15px">토요일에는 숙소에서 낮잠을 자고 해 질 무렵 해변만 잠깐 걷습니다.</p>
+      <p style="margin:0;font-size:15px">일요일에는 늦은 아침을 먹고 방에서 책을 읽다가 나옵니다. 숙소를 고를 때 퇴실 시간을 먼저 확인하세요.</p>
+    </div></div>
+    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🏙️</span><div>
+      <strong>골목 탐험 도시형</strong>
+      <p style="margin:6px 0;font-size:15px">토요일에는 시장에서 간식을 사고 골목을 걷다가 내일 들를 가게 한 곳을 표시해 둡니다.</p>
+      <p style="margin:0;font-size:15px">일요일에는 그 가게에 들른 뒤 다른 골목으로 돌아옵니다. 일요일 영업 여부부터 확인해 두세요.</p>
+    </div></div>
+  </div>
+  <p class="note">두 유형이 함께 간다면 토요일 오후는 각자 보내고, 해 질 무렵 해변에서 만나는 약속 하나만 잡아 보세요.</p>
+</section>
+
+"""
+        html = html.replace(marker, weekend + marker)
     write(t["file"], html)
 
 write("about.html", page(
