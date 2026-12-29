@@ -14,7 +14,8 @@ HOST = "https://test.niceluckydays.com"
 PUB = "ca-pub-7905972440351261"
 GA_ID = os.environ.get("GA_ID", "G-B6R2PBMDW1")
 CSS_VER = "20261207a"
-UPDATED = "2026년 12월 4일"
+UPDATED = "2026년 12월 4일"  # 개인정보처리방침 시행일
+REVIEWED = "2026년 12월 29일"
 OUT = os.path.dirname(os.path.abspath(__file__))
 FAMILY_CSS = os.path.join(OUT, "family-bar.css")
 
@@ -188,7 +189,7 @@ GENERAL_FAQ = [
     ("무료인가요? 회원가입을 해야 하나요?",
      "전부 무료이고 회원가입도 없습니다. 사이트를 열어 바로 시작하면 되고, 설치나 개인정보 입력도 필요 없습니다. 운영은 광고 수익으로 합니다."),
     ("결과는 어떻게 계산되나요?",
-     "선택한 답에 유형별 점수를 더해 가장 높은 유형을 고릅니다. 모든 계산은 브라우저 안에서만 이루어지고, 답변은 어느 서버로도 전송되지 않습니다."),
+     "선택한 답에 따라 유형별 점수를 더합니다. 최고점이 같으면 유형 목록에서 앞에 있는 유형을 표시합니다. 답변별 점수는 브라우저에서 계산합니다. 공유 링크에는 결과 유형만 담깁니다."),
     ("결과를 저장하거나 친구에게 보낼 수 있나요?",
      "결과 화면 아래의 ‘결과 이미지 저장’을 누르면 카드 이미지(PNG)로 저장하거나 공유할 수 있고, ‘결과 링크 복사’로 주소를 보낼 수도 있습니다. 주소를 열면 같은 결과가 바로 보입니다."),
     ("휴대폰에서도 할 수 있나요?",
@@ -200,7 +201,7 @@ TEST_FAQ = {
         ("이 테스트 결과로 재테크를 해도 되나요?",
          "아니요. 소비 습관을 돌아보는 재미용 테스트이고 투자 조언이 아닙니다. 결과에서 나온 ‘이번 달 바꿀 것 하나’만 실행해 봐도 충분합니다."),
         ("돈이 새는 곳은 어떻게 찾나요?",
-         "평소 결제 습관을 묻는 문항에 답하면, 소액 결제·구독·할인·배달·사람에게 쓰는 돈·취미 장비·묶인 돈·무지출 중 어디에 가장 많이 새는지 알려 줍니다."),
+         "평소 결제 습관에 대한 답으로 소비 유형을 고릅니다. 실제 지출액은 명세서에서 확인하세요. 예를 들어 한 번에 3,000원씩 30번 결제하면 9만 원, 100번 결제하면 30만 원입니다."),
         ("2027년 재물운은 어떻게 보나요?",
          "유형별로 2027년에 어떤 방식으로 돈이 움직이는지 한 줄로 정리했습니다. 운세가 아니라 소비 습관에 맞춘 제안이니 참고만 하세요."),
         ("10문항이면 얼마나 걸리나요?",
@@ -219,10 +220,10 @@ TEST_FAQ = {
     "burnout": [
         ("이 테스트로 번아웃을 진단할 수 있나요?",
          "아니요. 의학적 진단이 아니라 스스로 상태를 점검하는 도구입니다. 잠들기 어렵거나 일상이 힘든 상태가 2주 이상 이어지면 전문가 상담을 권합니다."),
-        ("위험도가 높게 나왔는데 어떻게 해야 하나요?",
-         "결과의 ‘오늘 할 수 있는 것’을 먼저 해 보세요. 숨이 쉬어지지 않거나 일상이 어렵다면 정신건강복지센터(1577-0199)에서 24시간 무료 상담을 받을 수 있습니다."),
-        ("쉬어도 피곤한 이유는 뭔가요?",
-         "몸은 쉬는데 머리가 일을 놓지 못할 때 그렇게 됩니다. 이 테스트는 휴식의 양보다 회복이 되는 방식을 봅니다."),
+        ("결과의 배터리 색은 무슨 뜻인가요?",
+         "색으로 유형을 구분해 보여 줍니다. 문항의 답에 따라 붙인 이름과 그림으로, 질환의 발생 확률이나 중증도를 나타내지 않습니다."),
+        ("이 테스트로 피로의 원인을 알 수 있나요?",
+         "여덟 문항으로 피로의 원인을 알아낼 수는 없습니다. 최근 어떤 날에 특히 지쳤는지 떠올려 보는 데 활용하세요."),
         ("주변 사람에게 결과를 보여 줘도 되나요?",
          "도움이 될 때가 있습니다. 다만 ‘너는 위험하다’는 식으로 말하기보다 내가 지금 어떤 상태인지 설명하는 데 쓰는 편이 좋습니다."),
     ],
@@ -244,7 +245,7 @@ TEST_FAQ = {
         ("혼자 여행이 안전한가요?",
          "유형과 관계없이 안전이 먼저입니다. 일몰 시간, 하산로, 숙소 위치를 확인하고, 첫날과 마지막 날은 이동을 줄이는 편이 좋습니다."),
         ("8문항이면 얼마나 걸리나요?",
-         "1분이면 끝납니다. 결과를 보고 마음에 드는 곳을 메모해 두세요."),
+         "약 2분이 걸립니다. 결과를 보고 마음에 드는 곳을 메모해 두세요."),
     ],
     "luck2027": [
         ("행운 키워드는 어떻게 정하나요?",
@@ -252,16 +253,37 @@ TEST_FAQ = {
         ("행운의 색과 시간은 무슨 의미인가요?",
          "재미로 보는 항목입니다. 그 색을 하나 사 두거나, 그 시간에 중요한 일을 잡아 보는 정도로 가볍게 쓰세요."),
         ("2027년 운세는 어디서 더 볼 수 있나요?",
-         "같은 곳에서 만든 운세 상자(fortune.niceluckydays.com)에서 2027 신년운세·토정비결·타로를 무료로 볼 수 있습니다."),
+         "생년월일로 보고 싶다면 2027 신년운세를, 카드를 한 장 뽑아 보고 싶다면 원카드 타로를 열어 보세요."),
         ("결과를 저장할 수 있나요?",
          "결과 화면의 ‘결과 이미지 저장’을 누르면 카드 이미지로 남길 수 있습니다. 새해 목표로 붙여 두기 좋습니다."),
     ],
 }
 
 
-def type_preview(t):
+def faq_answer_html(text):
+    # JSON-LD에는 원래 문장을 두고, 화면에서 두 기능으로 바로 연결한다.
+    return (esc(text)
+            .replace("2027 신년운세", '<a href="https://fortune.niceluckydays.com/">2027 신년운세</a>')
+            .replace("원카드 타로", '<a href="https://fortune.niceluckydays.com/tarot.html">원카드 타로</a>'))
+
+
+def possible_results(t):
+    """quiz.js의 채점과 동점 순서를 따라 완료 시 볼 수 있는 유형만 미리 보여 준다.
+    공유 주소와 궁합에는 원래 목록이 필요하므로 quiz-data는 그대로 둔다.
+    """
+    keys = list(t["types"])
+    totals = {(0,) * len(keys)}
+    for question in t["questions"]:
+        choices = [tuple(score.get(key, 0) for key in keys) for _, score in question["a"]]
+        totals = {tuple(a + b for a, b in zip(total, choice))
+                  for total in totals for choice in choices}
+    winners = {keys[total.index(max(total))] for total in totals}
+    return [t["types"][key] for key in keys if key in winners]
+
+
+def type_preview(results):
     items = []
-    for key, ty in t["types"].items():
+    for ty in results:
         items.append('<div class="type-item"><span class="ti-emoji" aria-hidden="true">%s</span>'
                      '<div><strong>%s</strong><span>%s</span></div></div>'
                      % (ty["emoji"], esc(ty["name"]), esc(ty["tagline"])))
@@ -277,9 +299,20 @@ def h1_html(t):
     return t["h1"]
 
 
-def test_body(t, faqs):
+# 결과 화면의 항목과 연결되는 예시를 시작 전에도 읽을 수 있게 한다.
+USE_EXAMPLES = {
+    "money": ("결제 횟수 세어 보기", "‘편의점 요정’이라면 이번 달에 3,000원씩 몇 번 결제했는지 세어 보세요. 열 번이면 3만 원, 서른 번이면 9만 원입니다."),
+    "love": ("답장이 늦을 때의 내 반응", "조용한 관찰자라면 기다리는 동안 궁금했던 점을, 직진러라면 먼저 건넬 약속 제안을 한 문장으로 적어 보세요."),
+    "burnout": ("지난주 하루 떠올리기", "하루를 마치고 하고 싶었던 일과 실제로 한 일을 나란히 적어 보세요. 어떤 점이 달랐나요?"),
+    "animal": ("갑자기 약속이 취소된다면?", "혼자 보내는 시간을 반기는 고양이와 상대 사정을 먼저 걱정하는 골든리트리버처럼, 같은 상황에서 친구와 무엇을 다르게 할지 이야기해 보세요."),
+    "travel": ("숙소를 고를 기준 하나", "휴양형은 늦은 퇴실이 가능한지, 골목 탐험 도시형은 시장까지 걸어서 몇 분인지 비교해 보세요."),
+    "luck2027": ("키워드로 새해 첫 주 계획 짜기", "‘정리’라면 서랍 한 칸을 비우고 ‘기록’이라면 오늘 있었던 일을 세 줄로 남겨 보세요."),
+}
+
+
+def test_body(t, faqs, results):
     qn = len(t["questions"])
-    tn = len(t["types"])
+    tn = len(results)
     payload = {
         "slug": t["slug"],
         "name": t["name"],
@@ -381,8 +414,7 @@ def test_body(t, faqs):
 
 <section class="section container">
   <div class="section-head">
-    <h2>이 테스트에서 나오는 %d가지 유형</h2>
-    <p>결과는 이 중 하나로 나옵니다. 문항은 미리 읽지 않아도 됩니다.</p>
+    <h2>문항에 답하면 나오는 %d가지 유형</h2>
   </div>
   <div class="type-list">
     %s
@@ -395,7 +427,7 @@ def test_body(t, faqs):
   </div>
   <div class="type-list">
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">1️⃣</span><div><strong>결과를 저장해 두기</strong><span>결과 이미지를 저장하거나 링크를 복사해 두면 나중에 다시 볼 수 있습니다.</span></div></div>
-    <div class="type-item"><span class="ti-emoji" aria-hidden="true">2️⃣</span><div><strong>한 가지만 실행하기</strong><span>결과에 적힌 ‘이번에 바꿀 것 하나’만 해 보세요. 다 바꾸려 하면 금방 잊습니다.</span></div></div>
+    <div class="type-item"><span class="ti-emoji" aria-hidden="true">2️⃣</span><div><strong>%s</strong><span>%s</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">3️⃣</span><div><strong>친구 결과와 비교하기</strong><span>링크를 보내면 친구도 같은 결과 화면을 볼 수 있습니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">4️⃣</span><div><strong>다른 테스트도 해 보기</strong><span>같은 사람도 주제에 따라 다른 유형이 나옵니다. 6종을 한 번씩 해 보세요.</span></div></div>
   </div>
@@ -411,7 +443,7 @@ def test_body(t, faqs):
   <div class="faq">
     %s
   </div>
-  <p class="note">마지막 업데이트: %s · 모든 테스트는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
+  <p class="note">문항·설명 검토일 %s · 모든 테스트는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
 </section>
 
 <div class="container">
@@ -422,10 +454,11 @@ def test_body(t, faqs):
 </main>""" % (
         qn, t["minutes"], h1_html(t), esc(t["intro"]),
         ad("6595337008"), t["emoji"], esc(t["name"]), esc(t["card_desc"]), qn, t["minutes"], tn, qn,
-        esc(t["result_note"]), tn, type_preview(t),
+        esc(t["result_note"]), tn, type_preview(results),
+        *map(esc, USE_EXAMPLES[t["slug"]]),
         "\n    ".join("<details%s><summary>%s</summary><p>%s</p></details>"
-                     % (" open" if i == 0 else "", esc(q), esc(a)) for i, (q, a) in enumerate(faqs)),
-        UPDATED, ad("2808135239", "rectangle", 250), data_json)
+                     % (" open" if i == 0 else "", esc(q), faq_answer_html(a)) for i, (q, a) in enumerate(faqs)),
+        REVIEWED, ad("2808135239", "rectangle", 250), data_json)
 
 
 def other_tests_html(current_slug):
@@ -493,7 +526,7 @@ def home_body():
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">⏱️</span><div><strong>3분 안에 끝납니다</strong><span>문항마다 답을 고르면 바로 넘어갑니다. 이전 문항으로 돌아가 고칠 수 있습니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">🖼️</span><div><strong>결과를 이미지로 저장</strong><span>결과 카드를 PNG로 저장하거나 링크로 보낼 수 있습니다. SNS에 올리기 좋은 크기입니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">🔒</span><div><strong>답변을 보내지 않습니다</strong><span>모든 계산은 브라우저에서만. 로그인도, 개인정보 입력도 없습니다.</span></div></div>
-    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🧭</span><div><strong>바로 쓸 수 있는 한 가지</strong><span>결과마다 ‘이번에 바꿀 것 하나’를 적어 두었습니다. 읽고 끝나지 않게요.</span></div></div>
+    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🧭</span><div><strong>바로 쓸 수 있는 한 가지</strong><span>여행 결과로는 후보지를, 소비 유형으로는 이번 달에 바꿀 습관을 골라 보세요.</span></div></div>
   </div>
 </section>
 
@@ -502,7 +535,7 @@ def home_body():
   <div class="faq">
     %s
   </div>
-  <p class="note">마지막 업데이트: %s · 모든 테스트는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
+  <p class="note">문항·설명 검토일 %s · 모든 테스트는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
 </section>
 
 <div class="container">
@@ -511,7 +544,7 @@ def home_body():
 </main>""" % (cards, ad("6595337008"),
               "\n    ".join("<details%s><summary>%s</summary><p>%s</p></details>"
                            % (" open" if i == 0 else "", esc(q), esc(a)) for i, (q, a) in enumerate(HOME_FAQ)),
-              UPDATED, ad("2808135239", "rectangle", 250))
+              REVIEWED, ad("2808135239", "rectangle", 250))
 
 
 # ------------------------------------------------------------------ 소개·개인정보
@@ -530,7 +563,7 @@ ABOUT_BODY = """<main id="main">
   <div class="type-list">
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">💰</span><div><strong>돈이 새는 곳 테스트</strong><span>소액 결제, 구독, 할인, 배달, 사람에게 쓰는 돈 중 어디로 새는지 8가지 유형으로 봅니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">💘</span><div><strong>연애·밀당 스타일 테스트</strong><span>좋아하는 마음이 새어 나오는 방식과 잘 맞는 유형을 찾습니다.</span></div></div>
-    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🔋</span><div><strong>멘탈·번아웃 위험도 테스트</strong><span>지난 2주를 기준으로 배터리 상태와 회복 방법을 확인합니다.</span></div></div>
+    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🔋</span><div><strong>번아웃 테스트</strong><span>지난 2주간의 일과 휴식을 돌아보는 질문 8개입니다. 진단에 사용할 수 없습니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">🦊</span><div><strong>동물 성격 테스트</strong><span>상황별 행동으로 성격을 8마리 동물로 풀어 봅니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">✈️</span><div><strong>여행지 유형 테스트</strong><span>휴양·도시·자연·문화·액티비티·혼자 여행 중 맞는 스타일과 후보지를 알려 줍니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">✨</span><div><strong>2027 행운 키워드 테스트</strong><span>새해에 힘이 될 단어 하나와 행운의 색·시간을 골라 줍니다.</span></div></div>
@@ -628,6 +661,7 @@ write("index.html", page(
 # 각 테스트
 for t in TESTS:
     faqs = TEST_FAQ[t["slug"]] + GENERAL_FAQ[:2]
+    results = possible_results(t)
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -636,7 +670,7 @@ for t in TESTS:
              "applicationCategory": "LifestyleApplication", "operatingSystem": "Web",
              "inLanguage": "ko-KR", "isAccessibleForFree": True,
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
-             "featureList": ["%d문항으로 결과 유형 %d가지" % (len(t["questions"]), len(t["types"])),
+             "featureList": ["%d문항으로 결과 유형 %d가지" % (len(t["questions"]), len(results)),
                              "결과 이미지(PNG) 저장", "결과 링크 공유", "답변 서버 전송 없음"]},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": SITE, "item": HOST + "/"},
@@ -644,7 +678,7 @@ for t in TESTS:
             faq_ld("/" + t["file"], faqs),
         ],
     }
-    html = page(t["title"], t["desc"], "/" + t["file"], t["keywords"], ld, test_body(t, faqs), t["slug"])
+    html = page(t["title"], t["desc"], "/" + t["file"], t["keywords"], ld, test_body(t, faqs, results), t["slug"])
     html = html.replace('<div class="test-grid" id="otherTests"></div>',
                         '<div class="test-grid" id="otherTests">\n      ' + other_tests_html(t["slug"]) + "\n  </div>")
     if t["slug"] == "travel":
@@ -694,9 +728,12 @@ urls = [("/", "1.0", "daily")] + [("/" + t["file"], "0.9", "weekly") for t in TE
     ("/about.html", "0.3", "monthly"), ("/privacy.html", "0.2", "yearly")]
 SITEMAP = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+# 본문·표제 등 주요 변경이 확인된 페이지만 실제 공개일을 기록한다.
+LASTMOD = {}
 for path, prio, freq in urls:
-    SITEMAP.append("  <url><loc>%s%s</loc><lastmod>2026-12-04</lastmod><changefreq>%s</changefreq><priority>%s</priority></url>"
-                   % (HOST, path, freq, prio))
+    mod = "<lastmod>%s</lastmod>" % LASTMOD[path] if path in LASTMOD else ""
+    SITEMAP.append("  <url><loc>%s%s</loc>%s<changefreq>%s</changefreq><priority>%s</priority></url>"
+                   % (HOST, path, mod, freq, prio))
 SITEMAP.append("</urlset>")
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write("\n".join(SITEMAP) + "\n")

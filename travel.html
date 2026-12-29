@@ -115,7 +115,7 @@
           "name": "8문항이면 얼마나 걸리나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1분이면 끝납니다. 결과를 보고 마음에 드는 곳을 메모해 두세요."
+            "text": "약 2분이 걸립니다. 결과를 보고 마음에 드는 곳을 메모해 두세요."
           }
         },
         {
@@ -131,7 +131,7 @@
           "name": "결과는 어떻게 계산되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "선택한 답에 유형별 점수를 더해 가장 높은 유형을 고릅니다. 모든 계산은 브라우저 안에서만 이루어지고, 답변은 어느 서버로도 전송되지 않습니다."
+            "text": "선택한 답에 따라 유형별 점수를 더합니다. 최고점이 같으면 유형 목록에서 앞에 있는 유형을 표시합니다. 답변별 점수는 브라우저에서 계산합니다. 공유 링크에는 결과 유형만 담깁니다."
           }
         }
       ]
@@ -244,8 +244,7 @@
 
 <section class="section container">
   <div class="section-head">
-    <h2>이 테스트에서 나오는 6가지 유형</h2>
-    <p>결과는 이 중 하나로 나옵니다. 문항은 미리 읽지 않아도 됩니다.</p>
+    <h2>문항에 답하면 나오는 6가지 유형</h2>
   </div>
   <div class="type-list">
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">🏝️</span><div><strong>아무것도 안 하는 휴양형</strong><span>쉬는 것도 여행이다</span></div></div>
@@ -283,7 +282,7 @@
   </div>
   <div class="type-list">
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">1️⃣</span><div><strong>결과를 저장해 두기</strong><span>결과 이미지를 저장하거나 링크를 복사해 두면 나중에 다시 볼 수 있습니다.</span></div></div>
-    <div class="type-item"><span class="ti-emoji" aria-hidden="true">2️⃣</span><div><strong>한 가지만 실행하기</strong><span>결과에 적힌 ‘이번에 바꿀 것 하나’만 해 보세요. 다 바꾸려 하면 금방 잊습니다.</span></div></div>
+    <div class="type-item"><span class="ti-emoji" aria-hidden="true">2️⃣</span><div><strong>숙소를 고를 기준 하나</strong><span>휴양형은 늦은 퇴실이 가능한지, 골목 탐험 도시형은 시장까지 걸어서 몇 분인지 비교해 보세요.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">3️⃣</span><div><strong>친구 결과와 비교하기</strong><span>링크를 보내면 친구도 같은 결과 화면을 볼 수 있습니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">4️⃣</span><div><strong>다른 테스트도 해 보기</strong><span>같은 사람도 주제에 따라 다른 유형이 나옵니다. 6종을 한 번씩 해 보세요.</span></div></div>
   </div>
@@ -294,9 +293,9 @@
 <section class="section container">
   <div class="section-head"><h2>다른 테스트</h2></div>
   <div class="test-grid" id="otherTests">
-      <a class="test-card" href="money.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">💰</span><h3>내 돈이 새는 곳 테스트</h3></div><p>3,000원짜리 결제가 한 달에 얼마가 되는지, 명세서로 확인하는 테스트.</p><div class="tc-meta"><span>10문항</span><span>재물운</span></div></a>
+      <a class="test-card" href="money.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">💰</span><h3>내 돈이 새는 곳 테스트</h3></div><p>소액 결제와 구독료 등 평소 돈 쓰는 습관을 8가지 유형으로 살펴보세요.</p><div class="tc-meta"><span>10문항</span><span>재물운</span></div></a>
       <a class="test-card" href="love.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">💘</span><h3>내 연애·밀당 스타일 테스트</h3></div><p>좋아하는 마음이 새어 나오는 방식이 사람마다 다릅니다.</p><div class="tc-meta"><span>10문항</span><span>연애</span></div></a>
-      <a class="test-card" href="burnout.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">🔋</span><h3>내 멘탈·번아웃 위험도 테스트</h3></div><p>에너지가 어디서 새는지, 무엇으로 충전되는지 보는 테스트.</p><div class="tc-meta"><span>8문항</span><span>마음 건강</span></div></a>
+      <a class="test-card" href="burnout.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">🔋</span><h3>번아웃 테스트로 보는 일과 휴식</h3></div><p>지난 2주간의 피로와 휴식 습관을 돌아보세요. 진단용 검사가 아닙니다.</p><div class="tc-meta"><span>8문항</span><span>마음 건강</span></div></a>
       <a class="test-card" href="animal.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">🦊</span><h3>동물로 보는 내 성격 테스트</h3></div><p>성격을 동물로 바꿔 보면 내 행동 패턴이 더 잘 보입니다.</p><div class="tc-meta"><span>10문항</span><span>성격</span></div></a>
       <a class="test-card" href="luck2027.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">✨</span><h3>2027년 행운 키워드 테스트</h3></div><p>지금 끌리는 선택으로 2027년의 키워드를 찾습니다.</p><div class="tc-meta"><span>8문항</span><span>운세</span></div></a>
   </div>
@@ -308,11 +307,11 @@
     <details open><summary>추천 여행지는 어떻게 고르나요?</summary><p>내 여행 성향에 맞는 스타일을 고르고, 그 스타일에 어울리는 국내·해외 후보지를 몇 곳 적었습니다. 계절과 예산에 따라 달라질 수 있습니다.</p></details>
     <details><summary>지금 당장 예약해야 하나요?</summary><p>아니요. 이 테스트는 취향을 정리하는 용도입니다. 항공·숙소 가격과 운영 시간은 방문 전에 공식 사이트에서 확인하세요.</p></details>
     <details><summary>혼자 여행이 안전한가요?</summary><p>유형과 관계없이 안전이 먼저입니다. 일몰 시간, 하산로, 숙소 위치를 확인하고, 첫날과 마지막 날은 이동을 줄이는 편이 좋습니다.</p></details>
-    <details><summary>8문항이면 얼마나 걸리나요?</summary><p>1분이면 끝납니다. 결과를 보고 마음에 드는 곳을 메모해 두세요.</p></details>
+    <details><summary>8문항이면 얼마나 걸리나요?</summary><p>약 2분이 걸립니다. 결과를 보고 마음에 드는 곳을 메모해 두세요.</p></details>
     <details><summary>무료인가요? 회원가입을 해야 하나요?</summary><p>전부 무료이고 회원가입도 없습니다. 사이트를 열어 바로 시작하면 되고, 설치나 개인정보 입력도 필요 없습니다. 운영은 광고 수익으로 합니다.</p></details>
-    <details><summary>결과는 어떻게 계산되나요?</summary><p>선택한 답에 유형별 점수를 더해 가장 높은 유형을 고릅니다. 모든 계산은 브라우저 안에서만 이루어지고, 답변은 어느 서버로도 전송되지 않습니다.</p></details>
+    <details><summary>결과는 어떻게 계산되나요?</summary><p>선택한 답에 따라 유형별 점수를 더합니다. 최고점이 같으면 유형 목록에서 앞에 있는 유형을 표시합니다. 답변별 점수는 브라우저에서 계산합니다. 공유 링크에는 결과 유형만 담깁니다.</p></details>
   </div>
-  <p class="note">마지막 업데이트: 2026년 12월 4일 · 모든 테스트는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
+  <p class="note">문항·설명 검토일 2026년 12월 29일 · 모든 테스트는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
 </section>
 
 <div class="container">

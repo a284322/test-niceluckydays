@@ -59,7 +59,7 @@
         "priceCurrency": "KRW"
       },
       "featureList": [
-        "10문항으로 결과 유형 8가지",
+        "10문항으로 결과 유형 5가지",
         "결과 이미지(PNG) 저장",
         "결과 링크 공유",
         "답변 서버 전송 없음"
@@ -131,7 +131,7 @@
           "name": "결과는 어떻게 계산되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "선택한 답에 유형별 점수를 더해 가장 높은 유형을 고릅니다. 모든 계산은 브라우저 안에서만 이루어지고, 답변은 어느 서버로도 전송되지 않습니다."
+            "text": "선택한 답에 따라 유형별 점수를 더합니다. 최고점이 같으면 유형 목록에서 앞에 있는 유형을 표시합니다. 답변별 점수는 브라우저에서 계산합니다. 공유 링크에는 결과 유형만 담깁니다."
           }
         }
       ]
@@ -196,7 +196,7 @@
       <div class="qs-emoji" aria-hidden="true">💘</div>
       <h2>내 연애·밀당 스타일 테스트</h2>
       <p>좋아하는 마음이 새어 나오는 방식이 사람마다 다릅니다.</p>
-      <div class="quiz-meta"><span>10문항</span><span>약 3분</span><span>결과 유형 8가지</span></div>
+      <div class="quiz-meta"><span>10문항</span><span>약 3분</span><span>결과 유형 5가지</span></div>
       <button class="btn btn-primary btn-block" type="button" id="quizStartBtn">테스트 시작하기</button>
     </div>
 
@@ -242,8 +242,7 @@
 
 <section class="section container">
   <div class="section-head">
-    <h2>이 테스트에서 나오는 8가지 유형</h2>
-    <p>결과는 이 중 하나로 나옵니다. 문항은 미리 읽지 않아도 됩니다.</p>
+    <h2>문항에 답하면 나오는 5가지 유형</h2>
   </div>
   <div class="type-list">
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">🔍</span><div><strong>좋아해도 티가 안 나는 · 조용한 관찰자</strong><span>다 아는데 왜 나만 모를까</span></div></div>
@@ -251,9 +250,6 @@
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">🎭</span><div><strong>밀당은 취미 · 썸 연출가</strong><span>끌리는 마음보다 끌어당기는 재미</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">🚪</span><div><strong>가까워지면 한 발 물러서는 · 밀당 회피형</strong><span>좋아질수록 무서운</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">🛡️</span><div><strong>다 퍼주는 · 츤데레 수호자</strong><span>표현은 퉁명, 챙김은 정성</span></div></div>
-    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🌹</span><div><strong>상상이 먼저 가는 · 과몰입 로맨티스트</strong><span>상대는 1단계인데 나는 5단계</span></div></div>
-    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🌿</span><div><strong>잔잔한 동행자</strong><span>설렘보다 편안함을 고른다</span></div></div>
-    <div class="type-item"><span class="ti-emoji" aria-hidden="true">🕊️</span><div><strong>혼자가 익숙한 · 자발적 독립러</strong><span>연애가 필요 없어서가 아니라, 나를 잃을까 봐</span></div></div>
   </div>
 </section>
 
@@ -263,7 +259,7 @@
   </div>
   <div class="type-list">
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">1️⃣</span><div><strong>결과를 저장해 두기</strong><span>결과 이미지를 저장하거나 링크를 복사해 두면 나중에 다시 볼 수 있습니다.</span></div></div>
-    <div class="type-item"><span class="ti-emoji" aria-hidden="true">2️⃣</span><div><strong>한 가지만 실행하기</strong><span>결과에 적힌 ‘이번에 바꿀 것 하나’만 해 보세요. 다 바꾸려 하면 금방 잊습니다.</span></div></div>
+    <div class="type-item"><span class="ti-emoji" aria-hidden="true">2️⃣</span><div><strong>답장이 늦을 때의 내 반응</strong><span>조용한 관찰자라면 기다리는 동안 궁금했던 점을, 직진러라면 먼저 건넬 약속 제안을 한 문장으로 적어 보세요.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">3️⃣</span><div><strong>친구 결과와 비교하기</strong><span>링크를 보내면 친구도 같은 결과 화면을 볼 수 있습니다.</span></div></div>
     <div class="type-item"><span class="ti-emoji" aria-hidden="true">4️⃣</span><div><strong>다른 테스트도 해 보기</strong><span>같은 사람도 주제에 따라 다른 유형이 나옵니다. 6종을 한 번씩 해 보세요.</span></div></div>
   </div>
@@ -272,8 +268,8 @@
 <section class="section container">
   <div class="section-head"><h2>다른 테스트</h2></div>
   <div class="test-grid" id="otherTests">
-      <a class="test-card" href="money.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">💰</span><h3>내 돈이 새는 곳 테스트</h3></div><p>3,000원짜리 결제가 한 달에 얼마가 되는지, 명세서로 확인하는 테스트.</p><div class="tc-meta"><span>10문항</span><span>재물운</span></div></a>
-      <a class="test-card" href="burnout.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">🔋</span><h3>내 멘탈·번아웃 위험도 테스트</h3></div><p>에너지가 어디서 새는지, 무엇으로 충전되는지 보는 테스트.</p><div class="tc-meta"><span>8문항</span><span>마음 건강</span></div></a>
+      <a class="test-card" href="money.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">💰</span><h3>내 돈이 새는 곳 테스트</h3></div><p>소액 결제와 구독료 등 평소 돈 쓰는 습관을 8가지 유형으로 살펴보세요.</p><div class="tc-meta"><span>10문항</span><span>재물운</span></div></a>
+      <a class="test-card" href="burnout.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">🔋</span><h3>번아웃 테스트로 보는 일과 휴식</h3></div><p>지난 2주간의 피로와 휴식 습관을 돌아보세요. 진단용 검사가 아닙니다.</p><div class="tc-meta"><span>8문항</span><span>마음 건강</span></div></a>
       <a class="test-card" href="animal.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">🦊</span><h3>동물로 보는 내 성격 테스트</h3></div><p>성격을 동물로 바꿔 보면 내 행동 패턴이 더 잘 보입니다.</p><div class="tc-meta"><span>10문항</span><span>성격</span></div></a>
       <a class="test-card" href="travel.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">✈️</span><h3>나에게 맞는 여행지 유형 테스트</h3></div><p>지금 내 몸이 원하는 여행이 따로 있습니다.</p><div class="tc-meta"><span>8문항</span><span>여행</span></div></a>
       <a class="test-card" href="luck2027.html"><div class="tc-top"><span class="tc-emoji" aria-hidden="true">✨</span><h3>2027년 행운 키워드 테스트</h3></div><p>지금 끌리는 선택으로 2027년의 키워드를 찾습니다.</p><div class="tc-meta"><span>8문항</span><span>운세</span></div></a>
@@ -288,9 +284,9 @@
     <details><summary>궁합은 어떤 기준인가요?</summary><p>내 유형의 약점을 채워 주는 유형을 골라 소개합니다. 실제 궁합은 두 사람의 대화 방식에 달려 있으니 재미로만 보세요.</p></details>
     <details><summary>결과 링크를 보내면 상대도 볼 수 있나요?</summary><p>네. 링크를 열면 같은 결과 화면이 나옵니다. 내가 어떤 답을 골랐는지는 보이지 않습니다.</p></details>
     <details><summary>무료인가요? 회원가입을 해야 하나요?</summary><p>전부 무료이고 회원가입도 없습니다. 사이트를 열어 바로 시작하면 되고, 설치나 개인정보 입력도 필요 없습니다. 운영은 광고 수익으로 합니다.</p></details>
-    <details><summary>결과는 어떻게 계산되나요?</summary><p>선택한 답에 유형별 점수를 더해 가장 높은 유형을 고릅니다. 모든 계산은 브라우저 안에서만 이루어지고, 답변은 어느 서버로도 전송되지 않습니다.</p></details>
+    <details><summary>결과는 어떻게 계산되나요?</summary><p>선택한 답에 따라 유형별 점수를 더합니다. 최고점이 같으면 유형 목록에서 앞에 있는 유형을 표시합니다. 답변별 점수는 브라우저에서 계산합니다. 공유 링크에는 결과 유형만 담깁니다.</p></details>
   </div>
-  <p class="note">마지막 업데이트: 2026년 12월 4일 · 모든 테스트는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
+  <p class="note">문항·설명 검토일 2026년 12월 29일 · 모든 테스트는 무료이며 회원가입이 없습니다. 광고 수익으로 운영합니다.</p>
 </section>
 
 <div class="container">
